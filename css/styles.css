@@ -1,1 +1,61 @@
 
+:root {
+  --cafe-primario: #6f4e37;
+  --cafe-oscuro: #4b3621;
+  --cafe-crema: #f8f5f2;
+  --acento-dorado: #d97706;
+  --texto-principal: #1e293b;
+}
+
+body {
+  background-color: var(--cafe-crema) !important;
+  color: var(--texto-principal);
+}
+
+.navbar.bg-dark,
+footer.bg-dark {
+  background-color: var(--cafe-oscuro) !important;
+}
+
+.btn-primary {
+  background-color: var(--cafe-primario);
+  border-color: var(--cafe-primario);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--cafe-oscuro);
+  border-color: var(--cafe-oscuro);
+}
+
+.card {
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#contenedor-api-cafe .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1.25rem rgba(75, 54, 33, 0.14) !important;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #area-impresion-factura,
+  #area-impresion-factura * {
+    visibility: visible;
+  }
+
+  #area-impresion-factura {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  #btn-imprimir-factura {
+    display: none !important;
+  }
+}
